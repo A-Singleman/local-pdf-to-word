@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; worker-src blob:; img-src blob: data:; font-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'">
+  <meta name="edition" content="EDITION_PLACEHOLDER">
+  <title>PDF 转 Word · A_Singleman</title>
+  <meta name="theme-color" content="#f6f7f8">
+  <meta name="description" content="A_Singleman 独立创作：浏览器本地 PDF 转 Word，支持可编辑文档、页面外观保留与扫描页文字识别。">
+  <link rel="icon" href="data:,">
+  <style>/* APP_CSS */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="file-mark" aria-hidden="true"></span><span class="brand-copy"><strong data-i18n="appName">PDF 转 Word</strong><small data-i18n="workspace">文档转换工作台</small></span></div>
+      <div class="top-actions">
+        <div class="language-choices" role="group" aria-label="语言 / Language">
+          <button class="language-choice is-current" type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+          <button class="language-choice" type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+        </div>
+        <a class="asm-signature" href="https://asingleman.top/" target="_blank" rel="noopener noreferrer" aria-label="A_Singleman 个人官网" title="A_Singleman"><span class="asm-wordmark">A_Singleman</span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow" aria-hidden="true">DOCUMENT WORKSPACE</div>
+      <h1 data-i18n="headline">PDF 转 Word</h1>
+      <p data-i18n="subtitle">在浏览器中将 PDF 转为 .docx，支持简体中文和英文扫描件。</p>
+    </div>
+    <section class="workspace" aria-label="PDF 转换" data-i18n-aria="section">
+      <div class="workspace-grid">
+        <div class="upload-panel">
+      <input type="file" id="pdf-file" autocomplete="off" accept=".pdf,application/pdf" hidden>
+      <button type="button" class="dropzone" id="dropzone" aria-describedby="upload-hint">
+        <span class="upload-icon" aria-hidden="true"><span></span></span>
+        <span class="upload-title" data-i18n="choose">选择 PDF 文件</span>
+        <span id="upload-hint" data-i18n="drop">或将一个 PDF 拖到这里</span>
+      </button>
+      <div class="file-row" id="file-row" hidden>
+        <span class="small-file" aria-hidden="true">PDF</span>
+        <div class="file-details"><strong id="filename"></strong><span id="file-size"></span></div>
+        <button type="button" class="text-button" id="clear-file" data-i18n="clear">清空</button>
+        <button type="button" class="text-button" id="change-file" data-i18n="changeFile">更换文件</button>
+      </div>
+        </div>
+        <div class="settings-panel">
+      <fieldset class="mode-choices">
+        <legend data-i18n="modeLegend">转换方式</legend>
+        <div class="modes">
+          <label class="mode">
+            <input type="radio" name="mode" value="editable" checked autocomplete="off">
+            <span><strong data-i18n="editable">智能转换</strong><small data-i18n="editableDescription">提取文字，自动识别扫描页和简单线框表格。</small></span>
+          </label>
+          <label class="mode">
+            <input type="radio" name="mode" value="visible" autocomplete="off">
+            <span><strong data-i18n="visible">仅识别可见内容</strong><small data-i18n="visibleDesc">逐页 OCR 生成可编辑文字，忽略原文字层。较慢，可能遗漏插图。</small></span>
+          </label>
+          <label class="mode">
+            <input type="radio" name="mode" value="appearance" autocomplete="off">
+            <span><strong data-i18n="appearance">保留页面外观</strong><small data-i18n="appearanceDescription">每页保留为图片，适合扫描件和复杂版式。</small></span>
+          </label>
+        </div>
+      </fieldset>
+        </div>
+      </div>
+      <div class="actions">
+        <p id="privacy-note" data-i18n="boundary"></p>
+        <button type="button" class="text-button" id="stop" data-i18n="stop" hidden>取消转换</button>
+        <button type="button" class="primary" id="convert" aria-describedby="privacy-note mode-note" disabled data-i18n="convert">转换并下载 Word</button>
+        <progress id="progress" aria-label="转换进度" data-i18n-aria="progress" hidden></progress>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <a class="retry-download" id="download" hidden data-i18n="downloadAgain">再次下载 Word</a>
+      </div>
+    </section>
+    <p class="footnote" id="mode-note" data-i18n="noteNormal">扫描页将自动尝试文字识别，识别结果可能需要校对。</p>
+    <footer class="tool-footer"><span data-i18n="local"></span><span class="dot" aria-hidden="true"></span><span data-i18n="appName">PDF 转 Word</span><span class="dot" aria-hidden="true"></span><span>by A_Singleman · 0.1.0-beta.1</span></footer>
+  </main>
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <form id="password-form" method="dialog">
+      <h2 id="password-title" data-i18n="passwordTitle">打开受保护的 PDF</h2>
+      <label for="pdf-password" id="password-label" data-i18n="passwordPrompt">请输入 PDF 的打开密码</label>
+      <p class="password-note" data-i18n="unlocked"></p>
+      <input id="pdf-password" type="password" autocomplete="off" required>
+      <div class="dialog-actions">
+        <button type="button" class="text-button" id="cancel-password" data-i18n="cancel">取消</button>
+        <button type="submit" class="primary" data-i18n="continue">继续转换</button>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+/* A_Singleman bilingual UI: browser-local and independent from the bundled PDF/OCR engine. */
+(()=>{
+  'use strict';
+  const copy={
+    zh:{
+      visible:'仅识别可见内容', visibleDesc:'逐页 OCR 生成可编辑文字，忽略原文字层。较慢，可能遗漏插图。',
+      clear:'清空', stop:'取消转换', local:'本地处理 · 无需上传',
+      boundary:'智能转换可能漏检隐藏文字。敏感文件请选择“仅识别可见内容”。转换不能替代脱敏，Word 不继承密码保护。',
+      visibleNote:'只识别页面像素，不回填原文。请复核遮盖区域和数字，无法可靠识别的页面将保留为图片。',
+      unlocked:'转换后的 Word 不受原 PDF 密码保护，请妥善保管。',
+      appName:'PDF 转 Word',workspace:'文档转换工作台',privacy:'本地处理 · 无需上传',headline:'PDF 转 Word',subtitle:'在浏览器中将 PDF 转为 .docx，支持简体中文和英文扫描件。',section:'PDF 转换',choose:'选择 PDF 文件',drop:'或将一个 PDF 拖到这里',changeFile:'更换文件',modeLegend:'转换方式',editable:'智能转换',editableDescription:'优先保留原生文字、图片和表格。扫描页和可疑页面自动 OCR。',appearance:'保留页面外观',appearanceDescription:'每页保留为图片，适合扫描件和复杂版式。',ocr:'识别扫描页',ocrDescription:'将扫描页里的简体中文和英文印刷体转为可编辑文字。',convert:'转换并下载 Word',converting:'正在转换…',progress:'转换进度',downloadAgain:'再次下载 Word',noteNormal:'扫描页会以图片保留。双栏和复杂表格的排版可能发生变化。',noteOcr:'扫描页和可疑页自动使用 OCR，可能遗漏插图。请对照原件核对，版面优先时选“保留页面外观”。',noteAppearance:'按页保留图片和方向，超大页面会等比缩小。',passwordTitle:'打开受保护的 PDF',passwordPrompt:'请输入 PDF 的打开密码',passwordIncorrect:'密码不正确，请重新输入',cancel:'取消',continue:'继续转换',title:'PDF 转 Word · A_Singleman',description:'A_Singleman 的 PDF 转 Word 工具，浏览器内转换、无需上传。'},
+    en:{
+      visible:'Visible content only', visibleDesc:'OCR rendered pages into editable text. Ignores the text layer. Slower and may omit pictures.',
+      clear:'Clear', stop:'Cancel conversion', local:'On device · No upload',
+      boundary:'Smart conversion can miss hidden text. For sensitive files use Visible content only. Conversion cannot guarantee redaction. Word output is unencrypted.',
+      visibleNote:'Pixels only. Check covered areas and numbers. Pages without reliable OCR are kept as images.',
+      unlocked:'The Word file will not inherit PDF password protection. Store it securely.',
+      appName:'PDF to Word',workspace:'Document converter',privacy:'Processed locally · No upload',headline:'PDF to Word',subtitle:'Convert PDFs to DOCX locally, including printed Simplified Chinese and English scans.',section:'PDF conversion',choose:'Choose a PDF file',drop:'or drag one PDF here',changeFile:'Change file',modeLegend:'Conversion mode',editable:'Smart conversion',editableDescription:'Use native text, pictures and tables when possible. OCR scans and uncertain pages.',appearance:'Preserve page appearance',appearanceDescription:'Save each page as an image; ideal for scans or complex layouts.',ocr:'Recognize scanned pages',ocrDescription:'Turn printed Simplified Chinese or English in scans into editable text.',convert:'Convert & download Word',converting:'Converting…',progress:'Conversion progress',downloadAgain:'Download Word again',noteNormal:'Scanned pages remain as images. Complex tables and columns may change.',noteOcr:'OCR on scans and suspicious pages may omit illustrations. Check the original or choose Preserve page appearance for layout.',noteAppearance:'One image per page. Very large pages are scaled down.',passwordTitle:'Open a protected PDF',passwordPrompt:'Enter the PDF password',passwordIncorrect:'Incorrect password. Please try again.',cancel:'Cancel',continue:'Continue converting',title:'PDF to Word · A_Singleman',description:'A_Singleman PDF to Word converter. Runs in your browser without uploading files.'}
+  };
+  let lang='zh';
+  try {lang=localStorage.getItem('asm-pdf-language')==='en'?'en':'zh'}catch{}
+  const T=k=>copy[lang][k]||copy.zh[k]||k;
+  const enMessages=[
+    [/^每次请选择一个 PDF 文件。$/,'Please select only one PDF file at a time.'],
+    [/^请选择 PDF 文件。$/,'Please select a PDF file.'],
+    [/^这个文件是空的，请选择另一个 PDF。$/,'This file is empty. Please choose another PDF.'],
+    [/^正在读取 PDF…$/,'Reading PDF…'],
+    [/^正在准备文字识别，接下来处理第 (\d+) 页…$/,m=>`Preparing OCR for page ${m[1]}…`],
+    [/^第 (\d+) 页 OCR 正在重新启动并重试…$/,m=>`Restarting OCR and retrying page ${m[1]}…`],
+    [/^正在识别第 (\d+) 页，共 (\d+) 页（(\d+)%）…$/,m=>`Recognizing page ${m[1]} of ${m[2]} (${m[3]}%)…`],
+    [/^正在处理第 (\d+) 页，共 (\d+) 页…$/,m=>`Processing page ${m[1]} of ${m[2]}…`],
+    [/^正在生成 Word 文档…$/,'Creating Word document…'],
+    [/^已取消转换。$/,'Conversion cancelled.'],
+    [/^无法读取这个 PDF。文件可能已损坏，请确认它能正常打开。$/,'Cannot read this PDF. The file may be corrupted. Make sure it opens normally.'],
+    [/^此 PDF 需要打开密码，请重试。$/,'This PDF requires a password. Please try again.'],
+    [/^浏览器内存不足。可以将 PDF 分成较小的文件后再试。$/,'Not enough browser memory. Try splitting the PDF into smaller files.'],
+    [/^无法启动转换引擎。请使用新版 Chrome、Edge 或 Firefox 打开此工具。$/,'Cannot start the conversion engine. Use an up-to-date Chrome, Edge, or Firefox browser.'],
+    [/^第 (\d+) 页 OCR 引擎未能启动（OCR-START）。请用最新版 Chrome、Edge 或 Firefox 直接打开下载的 HTML。$/,m=>`OCR could not start on page ${m[1]} (OCR-START). Open the downloaded HTML directly in an updated Chrome, Edge, or Firefox browser.`],
+    [/^第 (\d+) 页 OCR 引擎处理超时（OCR-TIMEOUT）。如需先导出版面，可选择「保留页面外观」。$/,m=>`OCR timed out on page ${m[1]} (OCR-TIMEOUT). Choose “Preserve page appearance” to export the layout.`],
+    [/^第 (\d+) 页 OCR 引擎处理失败，已自动重试（OCR-READ）。如需先导出版面，可选择「保留页面外观」。$/,m=>`OCR processing failed on page ${m[1]} after an automatic retry (OCR-READ). Choose “Preserve page appearance” to export the layout.`],
+    [/^转换中断。可以重试，或选择「保留页面外观」。$/,'Conversion stopped. Try again or choose “Preserve page appearance”.']
+  ];
+  function translateMessage(source){
+    if(lang==='zh'||!source)return source;
+    const text=String(source);
+    const done=text.match(/^已生成 Word，处理了 PDF 的 (\d+) 页。(.*)$/s);
+    if(done){
+      let rest=done[2].replace(/第 ([\d、–\s]+)( 等)? 页采用原生图文。/g,(_,n,m)=>`Native content on pages ${n}${m?' and others':''}. `)
+        .replace(/第 ([\d、–\s]+)( 等)? 页存在遮盖或可疑文字层，已仅按画面处理。/g,(_,n,m)=>`Possible overlays or hidden text on pages ${n}${m?' and others':''}. Used visible content only. `).replace('输出未加密。','Output is unencrypted. ');
+      rest=rest.replace(/第 ([\d、–\s]+)( 等)? 页已识别为可编辑文字。/g,(_,n,m)=>`Pages ${n}${m?' and others':''} recognized as editable text. `);
+      rest=rest.replace(/第 ([\d、–\s]+)( 等)? 页有标黄字段，请对照原件核对。/g,(_,n,m)=>`Check the yellow-marked fields on pages ${n}${m?' and others':''} against the original. `);
+      rest=rest.replace(/第 ([\d、–\s]+)( 等)? 页未识别出可靠文字，已保留为图片。/g,(_,n,m)=>`Pages ${n}${m?' and others':''} kept as images because reliable text could not be recognized. `);
+      rest=rest.replace(/第 ([\d、–\s]+)( 等)? 页未检测到可编辑文字，已保留为图片。/g,(_,n,m)=>`Pages ${n}${m?' and others':''} kept as images because no editable text was detected. `);
+      return `Word document created from ${done[1]} PDF page(s). ${rest}`.trim();
+    }
+    for(const [pattern,result] of enMessages){const match=text.match(pattern);if(match)return typeof result==='function'?result(match):result;}
+    return text;
+  }
+  function updateNotes(){
+    const note=document.getElementById('mode-note');
+    if(!note)return;
+    const appearance=document.querySelector('input[name="mode"][value="appearance"]')?.checked;
+    const visible=document.querySelector('input[value="visible"]')?.checked;
+    note.textContent=T(appearance?'noteAppearance':visible?'visibleNote':'noteOcr');
+  }
+  function syncUi(){
+    document.documentElement.lang=lang==='en'?'en':'zh-CN';
+    document.title=T('title');
+    document.querySelector('meta[name="description"]')?.setAttribute('content',T('description'));
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(key!=='convert'&&key!=='noteNormal'&&key!=='passwordPrompt')el.textContent=T(key)});
+    document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',T(el.dataset.i18nAria)));
+    document.querySelectorAll('[data-language]').forEach(button=>{const selected=button.dataset.language===lang;button.classList.toggle('is-current',selected);button.setAttribute('aria-pressed',String(selected))});
+    const working=!document.getElementById('progress')?.hidden;
+    const convert=document.getElementById('convert');if(convert)convert.textContent=T(working?'converting':'convert');
+    const pl=document.getElementById('password-label');
+    if(pl){pl.textContent=T(pl.dataset.passwordError==='true'?'passwordIncorrect':'passwordPrompt')}
+    updateNotes();
+    const status=document.getElementById('status');if(status&&status.dataset.sourceMessage!==undefined)status.textContent=translateMessage(status.dataset.sourceMessage);
+  }
+  window.__asmTranslateStatus=translateMessage;
+  window.__asmReceiveStatus=source=>{
+    const el=document.getElementById('status');if(el)el.dataset.sourceMessage=source;
+    return translateMessage(source);
+  };
+  window.__asmRefreshUi=syncUi;
+  window.__asmUpdatePasswordLabel=()=>{
+    const label=document.getElementById('password-label');if(!label)return;
+    label.dataset.passwordError=label.textContent.includes('密码不正确')?'true':'false';
+    label.textContent=T(label.dataset.passwordError==='true'?'passwordIncorrect':'passwordPrompt');
+  };
+  document.querySelectorAll('[data-language]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(btn.dataset.language===lang)return;
+    lang=btn.dataset.language;
+    try{localStorage.setItem('asm-pdf-language',lang)}catch{}
+    syncUi();
+  }));
+  document.querySelector('.mode-choices')?.addEventListener('change',()=>queueMicrotask(syncUi));
+  syncUi();
+})();
+</script>
+
+  <script type="application/octet-stream" id="pdf-worker">/* PDF_WORKER */</script>
+  <script type="application/json" id="pdf-assets">/* PDF_ASSETS */</script>
+  <script type="application/json" id="ocr-assets">/* OCR_ASSETS */</script>
+  <script type="module">/* APP_JS */</script>
+  <!-- THIRD_PARTY_NOTICES -->
+</body>
+</html>

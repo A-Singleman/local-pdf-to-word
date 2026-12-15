@@ -1,0 +1,14 @@
+Local PDF to Word
+Copyright 2026 A_Singleman (ManN-EDD)
+
+Original program code is licensed under the Apache License, Version 2.0.
+The A_Singleman name identifies the origin of the project. No trademark,
+logo, brand or endorsement rights are granted by this notice.
+See RIGHTS.md for the scope of the grant and non-code materials.
+
+This product includes software developed by the Mozilla Foundation and
+other contributors. This software is based in part on the work of the
+Independent JPEG Group. It includes PDF.js, docx, Tesseract.js, OCR data,
+fonts and other third-party components under their respective terms.
+See THIRD-PARTY-NOTICES.txt for the complete bundled third-party notices.
+The standalone HTML embeds the license texts and notices.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local PDF to Word · A scanned order</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;background:#f3f6f8;color:#182e3c;margin:0}
+main{max-width:1240px;padding:32px 24px 60px;margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 0 15px;border-bottom:1px solid #c6d2da}
+b,summary{font-weight:650}small{font:600 13px/1.6 system-ui;color:#17635e;letter-spacing:.06em}h1{font-size:clamp(26px,4vw,44px);line-height:1.18;letter-spacing:-.04em;margin:.8em 0 .3em}p{color:#42586a;margin:6px 0}a{color:#00635b}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px;background:#e3ebef;border-radius:16px;margin:26px 0 18px}
+figure,details{overflow:hidden;background:white;border:1px solid #cbd8df;border-radius:10px;margin:0}
+figcaption,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid #dfe7ea;font-size:17px}figcaption b span{color:#517083;font-weight:400}
+figure:last-child figcaption{color:#0d605f;background:#f4fcfa}
+img{display:block;width:100%;height:auto}aside{border-left:4px solid #d99a12;padding:4px 14px;margin-bottom:36px}summary{cursor:pointer;color:#075f60}summary:after{content:'+'}details[open] summary:after{content:'−'}details{margin:10px 0}footer{margin-top:30px;border-top:1px solid #c6d2da;border-bottom:0;padding-top:16px;font-size:14px}
+@media(max-width:800px){section{grid-template-columns:1fr;padding:8px}main{padding:16px 10px}figcaption{font-size:14px;padding:12px}small{font-size:11px}}
+</style>
+<main>
+<header><b>Local PDF to Word</b><small>v0.1.0-beta.1 &nbsp; / &nbsp; A_Singleman</small></header>
+<h1>From a scan to editable cells</h1>
+<p>Open <b>table.pdf</b> in Smart conversion. In the DOCX, select the quantity beside Notebook and type a new number.</p>
+<p lang="zh-CN">用智能转换处理虚构样本 table.pdf。打开实际生成的 DOCX，试着修改 Notebook 右侧的数量。金额不会自动重算。</p>
+<section>
+<figure><figcaption><b>Scanned PDF <span> · 原件</span></b><small>IMAGE ONLY</small></figcaption><img src="images/input.png" alt="Scanned purchase order with three items and a total of 369"></figure>
+<figure><figcaption><b>Editable DOCX <span> · 结果</span></b><small>5 × 4  /  LIBREOFFICE</small></figcaption><img src="images/result.png" alt="Actual output, five rows, four columns and the printed total 369"></figure>
+</section>
+<aside><b>Review the highlighted text.</b> The output preserves the total of 369. Spacing and borders differ. These previews show the upper portion of each page. The converter produced the DOCX without manual edits.<p lang="zh-CN">请核对黄标字段。合计保留为 369，间距和边框有差异。两图仅展示页面上半部，右图由 LibreOffice 渲染，转换结果未经手工修改。</p></aside>
+<h2>Follow the conversion &nbsp;·&nbsp; 操作演示</h2>
+<details open><summary>01 &nbsp; Choose a file and mode · 选择文件与模式</summary><img src="images/start.png" alt="English start screen"></details>
+<details><summary>02 &nbsp; Read the review message · 核对识别提示</summary><img src="images/table.png" alt="Successful conversion summary and yellow-field warning"></details>
+<details><summary>03 &nbsp; Try Visible content only · 仅识别可见内容</summary><img src="images/visible.png" alt="Visible content only mode"></details>
+<footer>Fictional example · Local PDF to Word <span>The screenshots are static. &nbsp;截图仅供演示。</span></footer>
+</main></html>
