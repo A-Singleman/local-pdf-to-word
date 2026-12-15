@@ -4,17 +4,17 @@
 
 在自己的电脑上把 PDF 转成可编辑 DOCX。用浏览器打开单个 HTML 文件，断网也能处理原生 PDF 和印刷扫描件。工具内置**简体中文和英文 OCR**，转换无需上传文件、注册账号、配置 API 密钥或启动服务器。
 
-**[下载离线版 · HTML，13.9 MB](https://github.com/ManN-EDD/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html)** · [SHA-256 校验清单](https://github.com/ManN-EDD/local-pdf-to-word/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [全部测试版文件](https://github.com/ManN-EDD/local-pdf-to-word/releases/tag/v0.1.0-beta.1)
+**[下载离线版 · HTML，13.9 MB](https://github.com/A-Singleman/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html)** · [SHA-256 校验清单](https://github.com/A-Singleman/local-pdf-to-word/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [全部测试版文件](https://github.com/A-Singleman/local-pdf-to-word/releases/tag/v0.1.0-beta.1)
 
 保存 HTML 文件后用浏览器打开即可。仓库根目录的 `index.html` 是构建模板。
 
-**v0.1.0-beta.1** · A_Singleman · 维护者 ManN-EDD
+**v0.1.0-beta.1** · A_Singleman · 维护者 A-Singleman
 
 ![中文界面，默认选中智能转换](docs/images/home.png)
 
 ## 快速开始
 
-1. 下载 [Local-PDF-to-Word.html](https://github.com/ManN-EDD/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html)，或按下方步骤自行构建。核对 SHA-256 后，用支持 JavaScript、WebAssembly 和文件下载的新版桌面浏览器打开。
+1. 下载 [Local-PDF-to-Word.html](https://github.com/A-Singleman/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html)，或按下方步骤自行构建。核对 SHA-256 后，用支持 JavaScript、WebAssembly 和文件下载的新版桌面浏览器打开。
 2. 选择或拖入一份 PDF。页面初始选中**智能转换**，更换文件会保留当前模式。
 3. 点击**转换并下载 Word**。遇到加密 PDF，只有获得授权后才输入打开密码。输出的 **DOCX 不继承密码保护**。
 4. 查看逐页转换提示，核对黄色标记、姓名、日期、金额、插图和分页。未标黄的内容也可能出错。

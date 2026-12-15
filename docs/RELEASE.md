@@ -1,6 +1,6 @@
 # Local PDF to Word v0.1.0-beta.1
 
-**First beta · A_Singleman · ManN-EDD/local-pdf-to-word**
+**First beta · A_Singleman · A-Singleman/local-pdf-to-word**
 
 Convert PDF files to DOCX in your browser. The standalone edition contains the PDF renderer and both OCR models. No account, API key or document upload is needed.
 

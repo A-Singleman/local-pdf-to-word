@@ -1,6 +1,6 @@
 # Rights and attribution
 
-Copyright 2026 A_Singleman (ManN-EDD).
+Copyright 2026 A_Singleman (A-Singleman).
 
 | Material | Scope |
 | --- | --- |

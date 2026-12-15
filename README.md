@@ -4,17 +4,17 @@
 
 Turn a PDF into an editable DOCX on your own computer. Open a single HTML file in a browser, disconnect from the network and convert native pages or printed scans. Both **Simplified Chinese and English OCR** are included. Conversion needs no account, upload, API key or server.
 
-**[Download the offline converter · HTML, 13.9 MB](https://github.com/ManN-EDD/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html)** · [SHA-256](https://github.com/ManN-EDD/local-pdf-to-word/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [All beta files](https://github.com/ManN-EDD/local-pdf-to-word/releases/tag/v0.1.0-beta.1)
+**[Download the offline converter · HTML, 13.9 MB](https://github.com/A-Singleman/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html)** · [SHA-256](https://github.com/A-Singleman/local-pdf-to-word/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) · [All beta files](https://github.com/A-Singleman/local-pdf-to-word/releases/tag/v0.1.0-beta.1)
 
 Save the HTML file and open it locally. The repository’s `index.html` is a build template.
 
-**v0.1.0-beta.1** · A_Singleman · Maintained by ManN-EDD
+**v0.1.0-beta.1** · A_Singleman · Maintained by A-Singleman
 
 ![Local PDF to Word open in English with Smart conversion selected](docs/images/start.png)
 
 ## Try it in a minute
 
-1. Save [Local-PDF-to-Word.html](https://github.com/ManN-EDD/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html) or [build it locally](#build-from-source). Verify the SHA-256 checksum. Open the file in a recent desktop browser with JavaScript, WebAssembly and downloads enabled.
+1. Save [Local-PDF-to-Word.html](https://github.com/A-Singleman/local-pdf-to-word/releases/download/v0.1.0-beta.1/Local-PDF-to-Word.html) or [build it locally](#build-from-source). Verify the SHA-256 checksum. Open the file in a recent desktop browser with JavaScript, WebAssembly and downloads enabled.
 2. Select or drop one PDF. Choose a mode. The page starts in **Smart conversion** and keeps your choice when you replace a file.
 3. Click **Convert & download Word**. If prompted, enter the PDF opening password only if authorized. The downloaded DOCX is **unencrypted**, even when the input was protected.
 4. Review the page summary, highlighted fields, names, dates, amounts, pictures and page breaks. An unmarked value can also be wrong.

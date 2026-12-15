@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-For v0.1.0-beta.1, use **Security → Report a vulnerability** on the repository if available. If it is unavailable, use an established private channel with ManN-EDD. If you have no private channel, request one in an issue without publishing any vulnerability details. Never post private documents, passwords, access links, browser profiles or exploit files. Include the version, edition, operating system, browser, mode, a fictional reproduction and the affected DOCX part where safe. Allow time for private reproduction and a coordinated fix. There is no guaranteed response time.
+For v0.1.0-beta.1, use **Security → Report a vulnerability** on the repository if available. If it is unavailable, use an established private channel with A-Singleman. If you have no private channel, request one in an issue without publishing any vulnerability details. Never post private documents, passwords, access links, browser profiles or exploit files. Include the version, edition, operating system, browser, mode, a fictional reproduction and the affected DOCX part where safe. Allow time for private reproduction and a coordinated fix. There is no guaranteed response time.
 
 ## Handling documents
 
@@ -15,4 +15,4 @@ For v0.1.0-beta.1, use **Security → Report a vulnerability** on the repository
 
 ## 发现安全问题
 
-请通过仓库启用的私密漏洞报告功能或已有私密联系渠道告知 ManN-EDD。如需在 Issue 申请联系渠道，请勿披露漏洞细节或上传真实文件。仅使用虚构材料复现。智能模式有漏检风险，敏感材料请选择“仅识别可见内容”。转换不能替代安全脱敏，输出文件没有密码保护。
+请通过仓库启用的私密漏洞报告功能或已有私密联系渠道告知 A-Singleman。如需在 Issue 申请联系渠道，请勿披露漏洞细节或上传真实文件。仅使用虚构材料复现。智能模式有漏检风险，敏感材料请选择“仅识别可见内容”。转换不能替代安全脱敏，输出文件没有密码保护。

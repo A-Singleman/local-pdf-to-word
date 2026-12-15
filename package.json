@@ -25,10 +25,10 @@
   "devDependencies": {
     "esbuild": "0.28.2"
   },
-  "author": "A_Singleman (ManN-EDD)",
+  "author": "A_Singleman (A-Singleman)",
   "description": "Browser-local PDF to DOCX conversion with offline Simplified Chinese and English OCR.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ManN-EDD/local-pdf-to-word.git"
+    "url": "git+https://github.com/A-Singleman/local-pdf-to-word.git"
   }
 }
